@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>1·2·3 학생부 말하기 앱 시범판</title>
+<style>
+:root{--bg:#F6F4EF;--card:#fff;--ink:#1E2A36;--sub:#5F6670;--line:#DAD6CC;--navy:#1F3A5F;--acc:#C9932E;--c1:#C62828;--c2:#1565C0;--c3:#2E7D32;--soft:#EEF1F5}
+@media (prefers-color-scheme:dark){:root{--bg:#16191D;--card:#21252B;--ink:#ECEEF1;--sub:#A9B0B8;--line:#3A4049;--navy:#9DBBE3;--soft:#2A3038}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Pretendard","Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif}
+#app{max-width:560px;margin:0 auto;padding:14px 16px 96px;min-height:100vh}
+h1{font-size:22px;margin:6px 0 10px;color:var(--navy)}h2{font-size:18px;margin:16px 0 8px;color:var(--navy)}h4{margin:14px 0 4px}
+button{font:inherit;cursor:pointer}
+.btn{display:block;width:100%;padding:14px;border:0;border-radius:12px;background:var(--navy);color:var(--bg);font-weight:700;font-size:17px;margin-top:14px;text-align:center;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--navy);border:1.5px solid var(--line)}.btn:disabled{opacity:.4}
+.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin:10px 0}
+.n{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;color:#fff;font-weight:800;font-size:14px;flex:none}
+.n1{background:var(--c1)}.n2{background:var(--c2)}.n3{background:var(--c3)}
+.n.sm{width:20px;height:20px;font-size:12px;display:inline-flex;vertical-align:-4px;margin:0 1px}.cd{white-space:nowrap}
+.small{font-size:13px;color:var(--sub)}.pill{display:inline-block;background:var(--acc);color:#2b1d03;border-radius:20px;padding:1px 10px;font-size:12px;font-weight:700}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.top{display:flex;align-items:center;gap:8px;margin-bottom:6px}.top .back{border:0;background:none;color:var(--sub);font-size:14px;padding:6px 4px;white-space:nowrap;align-self:flex-start}
+.strip{display:flex;gap:4px;flex-wrap:wrap;align-items:center}.strip .cell{font-size:12px;color:var(--sub);margin-right:6px}
+.say{display:flex;gap:8px;align-items:flex-start;margin:8px 0}.say img{width:34px;height:34px;border-radius:50%;flex:none;object-fit:cover}
+blockquote{margin:10px 0;padding:8px 12px;border-left:4px solid var(--acc);background:var(--soft);border-radius:6px}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:10px 0}th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}th{background:var(--soft)}
+.tw{overflow-x:auto}
+.pool{display:grid;gap:8px;margin-top:10px}.pc{background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;text-align:left;font-size:15px;color:var(--ink);display:flex;gap:8px;align-items:flex-start;cursor:pointer;user-select:none;-webkit-user-select:none}
+.pc.used{opacity:.3}
+.slot{display:flex;gap:8px;align-items:flex-start;border:1.5px dashed var(--line);border-radius:12px;padding:8px 10px;margin:6px 0;min-height:46px;background:var(--card);width:100%;text-align:left;color:var(--ink);font-size:14px;cursor:pointer}
+.slot.bad{border-color:var(--c1);border-style:dotted;border-width:2.5px}.slot.ok{border-color:var(--c3);border-style:solid}.slot .lab{font-size:12px;color:var(--sub);white-space:nowrap;padding-top:3px}.slot .st{flex:1}
+.slot.sel{border-color:var(--acc);border-style:solid;box-shadow:0 0 0 2px var(--acc)}
+.slot .x{border:0;background:var(--soft);color:var(--sub);border-radius:50%;width:26px;height:26px;flex:none;font-size:16px;line-height:1}
+.slots{position:sticky;top:0;z-index:5;background:var(--bg);padding:4px 0 6px;max-height:52vh;overflow:auto}
+.ind1{margin-left:18px;width:calc(100% - 18px)}.ind2{margin-left:36px;width:calc(100% - 36px)}
+.opts{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.opt{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:20px;padding:5px 14px;font-size:14px;text-align:left}
+.opt.sel{background:var(--navy);color:var(--bg)}.opt.ok{background:var(--c3);color:#fff;border-color:var(--c3)}.opt.no{background:var(--c1);color:#fff;border-color:var(--c1)}
+textarea,input[type=text]{width:100%;font:inherit;border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--card);color:var(--ink)}
+textarea{min-height:64px}
+.path{display:grid;gap:8px}.lv{display:flex;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;width:100%;text-align:left;color:var(--ink);text-decoration:none}
+.lv .num{width:38px;height:38px;border-radius:50%;background:var(--soft);display:flex;align-items:center;justify-content:center;font-weight:800;color:var(--navy);flex:none}
+.lv.done .num{background:var(--acc);color:#2b1d03}
+.menu{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:center}
+.menu a{flex:1;max-width:112px;text-align:center;padding:10px 0 12px;font-size:13px;color:var(--sub);text-decoration:none}.menu a.on{color:var(--navy);font-weight:800}
+.bar{height:10px;border-radius:6px;background:var(--line);overflow:hidden;margin:10px 0}.bar i{display:block;height:100%;background:var(--acc);width:100%}
+.hint{background:var(--soft);border-radius:12px;padding:10px 12px;margin-top:10px}
+.stamp{text-align:center;font-size:40px;margin:10px 0}
+label.ck{display:flex;gap:8px;align-items:flex-start;margin:6px 0}
+.ext{font-size:17px;margin:2px 0 8px;color:var(--navy)}.exask{background:var(--soft);border-radius:10px;padding:8px 10px;font-weight:600}
+.steps{display:flex;gap:4px;flex-wrap:wrap;margin:4px 0 8px}.steps span{font-size:11px;padding:1px 8px;border-radius:10px;background:var(--soft);color:var(--sub)}.steps .on{background:var(--navy);color:var(--bg);font-weight:700}.steps .dn{text-decoration:line-through;opacity:.6}
+.guide{background:var(--card);border:1.5px dashed var(--acc);border-radius:12px;padding:9px 12px;margin:8px 0;font-size:14.5px}
+.stamps{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:8px}.stamps span{aspect-ratio:1;border-radius:50%;border:1.5px dashed var(--line);display:flex;align-items:center;justify-content:center;color:var(--sub);font-weight:700}.stamps .on{background:var(--acc);border-style:solid;border-color:var(--acc);color:#2b1d03}
+ul{padding-left:18px}
+.d5{display:inline-block;border:1.5px solid var(--line);border-radius:16px;padding:1px 10px;margin:2px;font-size:13px;background:var(--card);color:var(--ink)}.d5.on{background:var(--navy);color:var(--bg);border-color:var(--navy)}
+.d5 b{color:var(--acc)}
+.grid5 td,.grid5 th{text-align:center}.grid5 td:first-child{text-align:left}
+.empty{background:#FFF3E0}@media (prefers-color-scheme:dark){.empty{background:#3A2E1A}}
+.sent{display:flex;gap:6px;align-items:flex-start;flex-wrap:wrap;border-bottom:1px solid var(--line);padding:8px 0}.sent .tx{flex:1 1 100%}
+.rec{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+</style>
+</head>
+<body>
+<div id="app"><p class="small">불러오는 중입니다…</p></div>
+<nav class="menu" id="menu"></nav>
+<script src="data.js"></script>
+<script>
+(function(){
+const D=window.DATA,$=document.getElementById('app'),MENU=document.getElementById('menu');
+const KEY='samji-middle-v1';
+const blank=()=>({done:{},step:{},ans:{},box:[],recs:[],nick:'',gate:false,first:null,intro:false,place:{},talk:{},qi:{}});
+let S=blank();
+try{const t=localStorage.getItem(KEY);if(t)S=Object.assign(S,JSON.parse(t));}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+const esc=s=>String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const FACE={삼장법사:'samjang',저팔계:'palgye',손오공:'ogong',사오정:'ojeong'};
+const D5N=D.d5.map(d=>d.ko);
+const codeChips=c=>'<span class="cd">'+c.split('-').map(x=>`<span class="n n${x} sm">${x}</span>`).join('')+'</span>';
+const inl=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/(^|[^\d\-])([123](?:-[123])+)(?![\d\-])/g,(m,p,c)=>p+codeChips(c));
+function md(t){ if(!t)return''; const L=t.split('\n');let o='',i=0;
+  while(i<L.length){let l=L[i];
+    if(!l.trim()||l.trim()=='---'){i++;continue;}
+    if(l.startsWith('|')){const rows=[];while(i<L.length&&L[i].startsWith('|')){rows.push(L[i]);i++;}
+      const cells=r=>r.replace(/^\||\|$/g,'').split('|').map(c=>c.trim());
+      o+='<div class="tw"><table>';rows.forEach((r,k)=>{if(k==1&&/^[\s|:-]+$/.test(r))return;const tg=k==0?'th':'td';o+='<tr>'+cells(r).map(c=>`<${tg}>${inl(c)}</${tg}>`).join('')+'</tr>';});o+='</table></div>';continue;}
+    if(l.startsWith('>')){const b=[];while(i<L.length&&L[i].startsWith('>')){b.push(L[i].replace(/^>\s?/,''));i++;}
+      const allSay=b.every(x=>/^(삼장법사|저팔계|손오공|사오정|민재|지우|도윤|서아|한결)\s*:/.test(x));
+      if(allSay){o+=b.map(x=>{const w=x.split(':')[0].trim();return FACE[w]?`<div class="say"><img src="${FACE[w]}.png" alt="${w}"><div><b>${w}</b> ${inl(x.slice(x.indexOf(':')+1))}</div></div>`:`<p><b>${esc(w)}</b> ${inl(x.slice(x.indexOf(':')+1))}</p>`;}).join('');continue;}
+      o+='<blockquote>'+b.map(inl).join('<br>')+'</blockquote>';continue;}
+    if(/^(- |\d+\. )/.test(l)){o+='<ul>';while(i<L.length&&/^(- |\d+\. )/.test(L[i])){o+='<li>'+inl(L[i].replace(/^(- \[ \] |- |\d+\. )/,''))+'</li>';i++;}o+='</ul>';continue;}
+    if(l.startsWith('### ')){o+='<h4>'+inl(l.slice(4))+'</h4>';i++;continue;}
+    o+='<p>'+inl(l)+'</p>';i++;}
+  return o;}
+const numChip=h=>h.replace(/(^|[^\d\-])([123])(?![\d\-개번곳칸장쪽부째명석일주학분초])/g,(m,p,c)=>p+`<span class="n n${c} sm">${c}</span>`);
+const chip=n=>`<span class="n n${n}">${n}</span>`;
+function strip(L){ if(!L.code)return''; const ns=L.code.split('-');return '<div class="strip">'+ns.map((x,i)=>chip(x)+`<span class="cell">${L.cells?L.cells[i].slice(2):D.codes[x-1].name}</span>`).join('')+'</div>';}
+const lvl=k=>D.levels.find(x=>String(x.l)==String(k));
+const SETS={};D.sets.forEach(s=>SETS[s.id]=s);
+function speak(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace(/[*>|#\[\]]/g,' '));u.lang='ko-KR';u.rate=1;speechSynthesis.speak(u);}catch(e){}}
+function timer(id,msgId){const ts=document.getElementById(id);if(!ts)return;let tm=null;ts.onclick=()=>{clearInterval(tm);const t0=Date.now(),tb=ts.parentNode.querySelector('.bar i');tm=setInterval(()=>{const r=Math.max(0,1-(Date.now()-t0)/30000);if(!document.body.contains(tb)){clearInterval(tm);return;}tb.style.width=(r*100)+'%';if(r<=0){clearInterval(tm);document.getElementById(msgId).textContent='30초가 지났습니다. 끝까지 말하고, 다음에는 한 문장을 줄여 봅니다.';}},200);};}
+const timerHTML=(id,msg)=>`<div class="box"><b>30초</b> <span class="small">네 문장쯤입니다. 넘어도 괜찮습니다.</span><div class="bar"><i></i></div><button class="opt" id="${id}">▶ 시계 시작</button><p class="small" id="${msg}"></p></div>`;
+/* 녹음: 저장하지 않는다. 화면을 떠나면 사라진다 */
+function recHTML(){return `<div class="box"><b>녹음해서 들어 보기</b> <span class="small">녹음은 이 화면에서만 들을 수 있고, 어디에도 저장하지 않습니다. 화면을 떠나면 사라집니다.</span><div class="rec" style="margin-top:6px"><button class="opt" id="rc">● 녹음</button><audio id="ra" controls style="display:none;max-width:100%"></audio></div><p class="small" id="rm"></p></div>`;}
+function bindRec(){const b=document.getElementById('rc');if(!b)return;let mr=null,ch=[],url=null;
+  if(!(navigator.mediaDevices&&window.MediaRecorder)){b.disabled=true;document.getElementById('rm').textContent='이 브라우저에서는 녹음을 쓸 수 없습니다. 휴대폰의 녹음 앱을 쓰세요.';return;}
+  b.onclick=async()=>{try{if(mr&&mr.state=='recording'){mr.stop();return;}
+    const st=await navigator.mediaDevices.getUserMedia({audio:true});ch=[];mr=new MediaRecorder(st);
+    mr.ondataavailable=e=>ch.push(e.data);mr.onstop=()=>{st.getTracks().forEach(t=>t.stop());if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(new Blob(ch,{type:mr.mimeType}));const a=document.getElementById('ra');if(a){a.src=url;a.style.display='block';}b.textContent='● 다시 녹음';};
+    mr.start();b.textContent='■ 멈춤';}catch(e){document.getElementById('rm').textContent='마이크를 쓸 수 없습니다. 브라우저의 마이크 허용을 확인하세요.';}};
+  window.addEventListener('hashchange',()=>{try{if(mr&&mr.state=='recording')mr.stop();if(url)URL.revokeObjectURL(url);}catch(e){}},{once:true});}
+
+/* ---------- 홈과 메뉴 ---------- */
+function menu(on){ if(on===null){MENU.style.display='none';return;} MENU.style.display='flex';
+  MENU.innerHTML=[['path','홈'],['cards','카드'],['map','경험 지도'],['record','활동 기록'],['about','안내']].map(([h,t])=>`<a href="#${h}" class="${on==h?'on':''}">${t}</a>`).join('');}
+function nextLevel(){for(let n=1;n<=12;n++)if(!S.done[n])return n;return 'F';}
+function home(){ menu('path');
+  if(!S.intro){ let k=0;const scr=[
+    ()=>`<div class="say"><img src="palgye.png" alt=""><div>"저희 탐구는 정말 의미 있었습니다."</div></div><div class="say"><img src="ogong.png" alt=""><div>"그래서요? 무엇이 의미 있었나요?"</div></div><div class="say"><img src="palgye.png" alt=""><div>"음… 그냥 열심히 했습니다."</div></div><p>말에서 한두 가지가 빠져 있었기 때문입니다.</p>`,
+    ()=>`<h1>말은 세 마디입니다</h1><div class="box">${D.codes.map(c=>`<p>${chip(c.no)} <b>${c.name}</b> <span class="small">${esc(c.q)} · ${c.where}</span></p>`).join('')}</div><p class="small">말을 세 마디로 세우는 이 방법을 삼지작법이라고 부릅니다. 말하는 차례대로 번호를 늘어놓은 것을 토크코드라고 합니다.</p><div class="hint">학생부는 선생님이 씁니다. 하지만 거기에 적힐 일을 하고, 그것을 말로 보여 주는 사람은 나입니다.</div>`];
+    const draw=()=>{menu(null);$.innerHTML=`<p class="pill">${D.meta.grade}</p><h1>${D.meta.bookTitle}</h1>`+scr[k]()+`<button class="btn" id="nx">${k<1?'다음':'레벨 1 시작하기'}</button><a class="btn ghost" href="#first">먼저 말해 보기부터</a>`;
+      document.getElementById('nx').onclick=()=>{if(++k<scr.length)draw();else{S.intro=true;save();location.hash='l1';}};};draw();return;}
+  const nx=nextLevel();
+  $.innerHTML=`<p class="pill">${D.meta.grade}</p><h1>${D.meta.bookTitle}</h1><a class="btn" href="#${nx=='F'?'plan':'l'+nx}">이어서 하기 · ${nx=='F'?'마지막 도전':'레벨 '+nx}</a><p class="small">하던 곳부터 시작합니다. 아래에서 레벨을 직접 골라도 됩니다.</p><div class="box"><b>마친 레벨</b><div class="stamps">${[1,2,3,4,5,6,7,8,9,10,11,12].map(k=>`<span class="${S.done[k]?'on':''}">${k}</span>`).join('')}</div><p class="small" style="margin:6px 0 0">소리 내어 말한 횟수 ${Object.values(S.talk||{}).reduce((a,b)=>a+b,0)}번 · 경험카드 ${S.box.length}장 · 활동 기록 ${S.recs.length}개</p></div>`+pathHTML();}
+function pathHTML(){ const parts=[['1부 1·2·3으로 말 세우기 · 동아리 탐구',1,5],['2부 세 가지 말 배우기',6,8],['3부 실전에서 골라 쓰기',9,12]];let o='';
+  parts.forEach(([t,a,b])=>{o+=`<h2>${t}</h2><div class="path">`;for(let n=a;n<=b;n++){const L=lvl(n);const al=L.alias?(S.done[n]?` · 별칭 ${L.alias}`:' · 이름을 받는 장'):'';
+    o+=`<a class="lv ${S.done[n]?'done':''}" href="#l${n}"><span class="num">${S.done[n]?'✓':n}</span><span><b>${esc(L.title)}</b><br><span class="small">${esc(L.subtitle)}${al}</span></span></a>`;}o+='</div>';});
+  o+=`<h2>마지막 도전</h2><a class="lv ${S.done.F?'done':''}" href="#plan"><span class="num">${S.done.F?'✓':'★'}</span><span><b>다름</b><br><span class="small">다섯 질문 모의 면접</span></span></a>`;return o;}
+
+/* ---------- 레벨 ---------- */
+function runLevel(key,from,setId){ const L=lvl(key),n=L.l,isF=n==='F';menu(null);
+  const set=setId?SETS[setId]:(L.story?SETS[L.story]:null); const pk=(setId||'')+key;
+  const steps=[];
+  if(!isF&&n>=6&&!S.gate)steps.push('gate'); if(isF&&!S.gate)steps.push('gate');
+  if(from)steps.push('arrive');
+  if(!isF&&n>1&&!setId)steps.push('recap');
+  if(!setId){steps.push('read');if(L.book.ask.length)steps.push('ask');steps.push('half');}else steps.push('tread');
+  if(set&&set.cards&&n<=9)steps.push('place');
+  if(!setId&&D.exercises[n])steps.push('ex');
+  if(n==10&&!setId)steps.push('cards10'); if(n==11&&!setId)steps.push('ai'); if(n==12&&!setId)steps.push('follow'); if(isF)steps.push('mock');
+  if(!isF)steps.push('speak'); if(L.d5&&!isF&&!setId)steps.push('d5');
+  if(!setId&&L.book.challenge.body)steps.push('chal'); steps.push('close');
+  let i=Math.min(S.step[pk]||0,steps.length-1); if(from)i=0; let skipTo=null;
+  const go=d=>{i+=d;if(skipTo){i=steps.indexOf(skipTo);skipTo=null;}S.step[pk]=i;save();draw();window.scrollTo(0,0);};
+  const STEPN={gate:'약속',arrive:'시작',recap:'되짚기',read:'읽기',tread:'읽기',ask:'질문',half:'쉬는 곳',place:'놓기',ex:'문제',cards10:'경험카드',ai:'AI와 겨루기',follow:'꼬리질문',mock:'모의 면접',speak:'말하기',d5:'5D 질문',chal:'도전',close:'마침'};
+  const GUIDE={recap:'앞 레벨에서 배운 것을 한 문제로 떠올립니다. 보기를 누르면 맞았는지 바로 알려 줍니다.',
+    read:"장면과 읽기 자료를 읽습니다. 소리로 듣고 싶으면 '듣기'를 누릅니다.",
+    tread:"카드 덱의 다른 이야기입니다. 읽고 '다음'을 누릅니다.",
+    ask:"삼장법사가 묻습니다. 정답은 하나가 아닙니다. 한 줄이라도 적어 두면 '말하기'에서 다시 보여 줍니다.",
+    ex:'책의 해 보기와 같은 문제입니다. 보기를 누르면 바로 알려 줍니다.',
+    chal:'책의 도전입니다. 종이에 쓰고 소리 내어 답합니다. 풀이는 책 부록 13에 있습니다.',
+    cards10:'내가 직접 해 본 일을 경험카드에 적습니다. 다 적고 저장하면 경험 지도에 모입니다.',
+    ai:'AI의 답 예시를 문장마다 따져 봅니다.',
+    follow:'꼬리질문 다섯 가지가 어느 칸을 묻는지 고르고, 받아 내는 말을 소리 내어 해 봅니다.',
+    mock:'다섯 질문을 차례로 받고 30초씩 답합니다. 함께하는 사람이 꼬리질문을 하나씩 붙입니다.',
+    d5:'5D 질문 카드 한 장입니다. 세 가지 말 가운데 하나를 골라 30초로 답합니다.'};
+  function shell(body,btn,ok){ const st0=steps[i];
+    $.innerHTML=`<div class="top"><button class="back" id="bk">‹ 홈</button>${strip(L)}</div><p class="small">${isF?'마지막 도전':'레벨 '+n}${setId?' · '+SETS[setId].name+' 이야기':''} · ${esc(L.title)}</p><div class="steps">${steps.filter(x=>x!='gate'&&x!='arrive').map(x=>`<span class="${x==st0?'on':(steps.indexOf(x)<i?'dn':'')}">${STEPN[x]}</span>`).join('')}</div>${GUIDE[st0]?`<div class="guide">${GUIDE[st0]}</div>`:''}`+body+(btn===null?'':`<button class="btn" id="nx">${btn||'다음'}</button>`)+(i>0?'<button class="btn ghost" id="pv">이전</button>':'');
+    document.getElementById('bk').onclick=()=>{location.hash='path';};
+    const nx=document.getElementById('nx');if(nx)nx.onclick=()=>{if(!ok||ok())go(1);};
+    const pv=document.getElementById('pv');if(pv)pv.onclick=()=>go(-1);}
+  const A=k=>S.ans[pk+':'+k]||''; const setA=(k,v)=>{S.ans[pk+':'+k]=v;save();};
+  const draw=()=>{ const st=steps[i];
+    if(st=='gate'){shell(`<h1>약속을 확인합니다</h1><div class="box"><label class="ck"><input type="checkbox" id="g1"> <span>보호자나 선생님과 정한 약속 안에서 씁니다. 만 14세 미만이면 보호자와 함께 시작합니다.</span></label><label class="ck"><input type="checkbox" id="g2"> <span>이름, 학교, 연락처, 성적, 학교생활기록부 내용은 넣지 않습니다.</span></label><p>앱에서 쓸 별명</p><input type="text" id="nk" maxlength="12" value="${esc(S.nick)}" placeholder="실명 말고 별명"></div><p class="small">이 시범판의 기록은 이 기기의 브라우저에만 남습니다.</p>`,'확인했습니다',()=>{if(!(document.getElementById('g1').checked&&document.getElementById('g2').checked))return false;S.nick=document.getElementById('nk').value.trim();S.gate=true;save();return true;});}
+    else if(st=='arrive'){const b=from=='book';shell(`<h1>${b?`책 ${n}장, 어디까지 했습니까?`:'카드로 놓아 봤습니까?'}</h1><button class="btn" id="a1">${b?'해 보기까지 했습니다':'놓아 봤습니다'}</button><button class="btn ghost" id="a2">아직입니다</button>`,null);
+      document.getElementById('a1').onclick=()=>{skipTo=b?'speak':(steps.includes('place')?'place':'speak');go(0);};document.getElementById('a2').onclick=()=>go(1);}
+    else if(st=='recap'){const ex=(D.exercises[n-1]||[]).find(e=>e.kind=='choose');if(!ex){go(1);return;}const it=ex.items[(n*7)%ex.items.length];
+      shell(`<h2>되짚기</h2>${ex.ask?`<p class="exask">${numChip(inl(ex.ask))}</p>`:''}`+quizHTML([it],ex.opts,'rc'));bindQuiz([it],ex.opts,'rc');}
+    else if(st=='read'){shell(`<h2>장면</h2>${md(L.book.scene)}<h2>읽기 · ${esc(L.book.readTitle)} <button class="opt" id="tts" style="margin-left:6px;font-size:14px">▶ 듣기</button></h2>${md(L.book.read)}`);
+      let sp=false;const tb=document.getElementById('tts');tb.onclick=()=>{try{if(sp){speechSynthesis.cancel();sp=false;tb.textContent='▶ 듣기';}else{speak(L.book.read);sp=true;tb.textContent='■ 멈춤';}}catch(e){}};
+      window.addEventListener('hashchange',()=>{try{speechSynthesis.cancel();}catch(e){}},{once:true});}
+    else if(st=='tread'){shell(`<h2>${esc(set.name)} 이야기</h2>${md(set.reading.join('\n\n'))}${set.question?`<blockquote><b>${esc(set.question)}</b></blockquote>`:''}<p class="small">책에 없는 카드 전용 이야기입니다.</p>`);}
+    else if(st=='ask'){let warned=false;
+      shell(`<div class="say"><img src="samjang.png" alt=""><div><b>삼장법사의 질문</b></div></div>`+L.book.ask.map((q,k)=>`<div class="box"><p><b>${['첫째','둘째','셋째','넷째'][k]} 질문.</b> ${inl(q)}</p><textarea data-k="q${k}" placeholder="한 줄로 적습니다">${esc(A('q'+k))}</textarea></div>`).join('')+`<div class="hint" id="askw" style="display:none">아직 적은 답이 없습니다. 소리 내어 답했다면 아래 단추를 한 번 더 누릅니다.</div>`,'다 적었습니다',()=>{
+        const any=L.book.ask.some((q,k)=>A('q'+k).trim());if(any||warned)return true;warned=true;document.getElementById('askw').style.display='block';document.getElementById('nx').textContent='소리 내어 답했습니다';return false;});
+      $.querySelectorAll('textarea').forEach(t=>t.oninput=()=>setA(t.dataset.k,t.value));}
+    else if(st=='half'){const rest=steps.slice(i+1).filter(x=>x!='close').map(x=>STEPN[x]);
+      shell(`<div class="stamp">🌿</div><h1>여기까지가 절반입니다</h1><div class="box"><p><b>남은 일</b><br>${rest.join(' → ')}</p></div><p>이어서 해도 되고, 쉬었다가 홈의 '이어서 하기'로 돌아와도 됩니다.</p><button class="btn ghost" id="rest">오늘은 여기까지</button>`,'이어서 하기');
+      document.getElementById('rest').onclick=()=>{S.step[pk]=i+1;save();location.hash='path';};}
+    else if(st=='place')placeStep();
+    else if(st=='ex'){const E=D.exercises[n];let o='';E.forEach((e,k)=>{o+=`<div class="box"><h4 class="ext">${numChip(esc(e.title))}</h4>${e.ask?`<p class="exask">${numChip(inl(e.ask))}</p>`:''}`;
+        if(e.kind=='choose')o+=quizHTML(e.items,e.opts,'e'+k);else o+=e.rows.map((r,j)=>`<p>${esc(r)} <input type="text" inputmode="numeric" style="width:70px" data-c="${k}-${j}"> <span id="cm${k}-${j}"></span></p>`).join('');o+='</div>';});
+      shell(o);E.forEach((e,k)=>{if(e.kind=='choose')bindQuiz(e.items,e.opts,'e'+k);else $.querySelectorAll(`[data-c^="${k}-"]`).forEach(inp=>inp.oninput=()=>{const j=+inp.dataset.c.split('-')[1];document.getElementById('cm'+inp.dataset.c).textContent=inp.value==''?'':(+inp.value==e.ans[j]?'✓ 맞습니다':'다시 셈해 봅니다');});});}
+    else if(st=='cards10')expStep();
+    else if(st=='ai')aiStep();
+    else if(st=='follow')followStep();
+    else if(st=='mock')mockStep();
+    else if(st=='speak')speakStep();
+    else if(st=='d5')d5Step();
+    else if(st=='chal'){const c=L.book.challenge;shell(`<p class="pill">도전</p>${c.title&&c.title!='도전'?`<h1>${esc(c.title)}</h1>`:''}<div class="box">${md(c.body)}</div><p class="small">종이에 쓰고 소리 내어 답합니다. 풀이는 책 부록 13에 있습니다. 막히면 건너뛰어도 됩니다.</p>`);}
+    else if(st=='close'){ if(!setId){S.done[n]=Date.now();}S.step[pk]=0;save();
+      const back=from=='deck'?`레벨 ${n} 카드를 다시 펴 봅니다.`:(isF?'책의 마지막 쪽에서 처음의 말과 견주어 봅니다.':`책 ${n}장의 '어디에 쓰나'를 읽습니다.`);
+      shell(`<div class="stamp">${L.alias&&!setId?'🏅':'✅'}</div><h1>${esc(setId?SETS[setId].name+' 이야기로 한 번 더 했습니다':L.book.closeTitle)}</h1>${setId?'':md(L.book.close)}${L.alias&&!setId?`<div class="box" style="text-align:center"><b>별칭 ${L.alias}</b>을 받았습니다 · ${codeChips(L.code)}</div>`:''}${isF?`<div class="box"><b>처음의 말과 견주기</b><p class="small">${S.first?'처음에 남긴 말: "'+esc(S.first.text)+'"':'처음에 남긴 말은 책의 여는 글 기록 칸에 있습니다.'}</p>${D.againCheck.map(c=>`<label class="ck"><input type="checkbox"> <span>${esc(c)}</span></label>`).join('')}</div>`:''}<div class="hint">${back}</div>${!setId&&L.book.parent?`<details class="box"><summary>선생님과 보호자께</summary><p class="small">${esc(L.book.parent)}</p></details>`:''}`,null);
+      const b=document.createElement('a');b.className='btn';b.href='#path';b.textContent='홈으로';$.appendChild(b);}
+  };
+  /* 놓기 */
+  function placeStep(){ let slots=[],pool=[],person=null,answer=null;
+    const cards=Object.entries(set.cards).map(([k,c])=>Object.assign({key:k},c));
+    const traps=Object.entries(set.traps||{}).map(([k,c])=>Object.assign({key:k,trap:true},c));
+    if(n<=5){slots=set.layouts[n].map(k=>({no:set.cards[k].no}));answer=set.layouts[n].map(k=>cards.find(c=>c.key==k));const tn=n<=2?2:(n==3?3:4);pool=answer.concat(traps.slice(0,tn));}
+    else if(set.people){const pi=(S.place[pk+'p']=((S.place[pk+'p']||0)%set.people.length));person=set.people[pi];slots=D.codeCells[person.code].map((c,j)=>({no:+person.code.split('-')[j],cell:c,code:person.code}));const oc={};pool=cards.filter(c=>{if(c.code==person.code)return true;oc[c.code]=(oc[c.code]||0)+1;return oc[c.code]<=2;});}
+    else{const code=L.code;slots=D.codeCells[code].map((c,j)=>({no:+code.split('-')[j],cell:c}));pool=cards.concat(traps);}
+    if(!answer)answer=slots.map(s=>cards.find(c=>c.cell==s.cell&&(!s.code||c.code==s.code)));
+    pool=pool.map((c,j)=>[c,(j*7+n*3)%pool.length]).sort((a,b)=>a[1]-b[1]||a[0].key.localeCompare(b[0].key)).map(x=>x[0]);
+    let put=new Array(slots.length).fill(null),miss=0,msg='',marks=[],sel=0,hint=false;
+    const lab=s=>s.cell||D.codes[s.no-1].name; const ORD=['첫째','둘째','셋째','넷째'];const slab=j=>{const nm=lab(slots[j]);const same=slots.map((s,k)=>lab(s)==nm?k:-1).filter(k=>k>=0);return same.length>1?ORD[same.indexOf(j)]+' '+nm:nm;}; const qOf=s=>s.cell?D.cellQ[s.cell]:D.codes[s.no-1].q;
+    const ind=j=>{if(n!=4&&n!=5)return'';return slots[j].no==1?'':slots[j].no==2?'ind1':'ind2';};
+    const place=(c,j)=>{const o=put.indexOf(c);if(o>=0)put[o]=null;put[j]=c;marks=[];msg='';let k=put.indexOf(null,j+1);if(k<0)k=put.indexOf(null);sel=k<0?j:k;render();};
+    const render=()=>{ const y=window.scrollY;
+      shell(`${person?`<div class="box"><span class="small">${esc(set.reading[0]||'')}</span><br><b>${esc(person.text)}</b><p class="small">어떤 말로 할지 정하고, 맞는 네 장을 차례로 놓습니다.</p></div>`:''}<h2>놓기</h2><div class="guide">문장 ${pool.length}개 가운데 ${slots.length}개를 골라 알맞은 자리에 놓습니다. ${n<=5?'빨강 1은 주장, 파랑 2는 근거'+(n>=2?', 초록 3은 증명':'')+' 자리입니다.':'번호 옆에 적힌 칸의 이름을 보고 놓습니다.'} 남는 문장은 함정입니다.<br><span class="small">문장을 누르면 테두리가 켜진 자리에 들어갑니다. 다 놓았으면 '확인하기'를 누릅니다.</span></div>
+        <div class="slots">`+slots.map((s,j)=>`<div class="slot ${ind(j)} ${marks[j]||''} ${sel==j?'sel':''}" data-s="${j}">${chip(s.no)}<span class="lab">${lab(s)}</span><span class="st">${put[j]?esc(put[j].text):(hint?`<span class="small">${esc(qOf(s))}에 답하는 문장</span>`:'')}</span>${put[j]?`<button class="x" data-x="${j}" aria-label="빼기">×</button>`:''}</div>`).join('')+`</div>`+
+        (msg?`<div class="hint"><div class="say" style="margin:0"><img src="samjang.png" alt=""><div>${msg}</div></div></div>`:'')+
+        `<div class="opts"><button class="opt" id="hb">${hint?'힌트 숨기기':'힌트 보기'}</button><button class="opt" id="ab">정답 보기</button><button class="opt" id="rb">모두 빼기</button>${person?'<button class="opt" id="pb">다른 듣는 사람</button>':''}</div>
+        <div class="pool">${pool.map((c,j)=>`<div class="pc ${put.includes(c)?'used':''}" data-p="${j}"><span>${esc(c.text)}</span></div>`).join('')}</div>`,'확인하기',check);
+      window.scrollTo(0,y);
+      $.querySelectorAll('[data-p]').forEach(b=>{const c=pool[+b.dataset.p];b.onclick=()=>{const j=sel!=null?sel:put.indexOf(null);if(j<0)return;place(c,j);};});
+      $.querySelectorAll('[data-s]').forEach(b=>b.onclick=e=>{if(e.target.closest('.x'))return;sel=+b.dataset.s;render();});
+      $.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>{const j=+b.dataset.x;put[j]=null;sel=j;marks=[];msg='';render();});
+      document.getElementById('hb').onclick=()=>{hint=!hint;render();};
+      document.getElementById('rb').onclick=()=>{put.fill(null);sel=0;marks=[];msg='';render();};
+      const pb=document.getElementById('pb');if(pb)pb.onclick=()=>{S.place[pk+'p']=(S.place[pk+'p']||0)+1;save();placeStep();};
+      document.getElementById('ab').onclick=()=>{put=answer.slice();marks=[];sel=null;msg='정답을 놓았습니다. 자리마다 물음을 소리 내어 읽어 봅니다.<br><span class="small">'+slots.map((s,j)=>`${slab(j)}: ${esc(qOf(s))}`).join('<br>')+'</span>';render();window.scrollTo(0,0);};};
+    const fits=(c,j)=>{const s=slots[j];if(!c||c.trap)return false;
+      if(s.cell)return c.cell==s.cell&&(!s.code||c.code==s.code);
+      if(c.no!=s.no||c.again)return false;
+      if(s.no==3){let k=j-1;while(k>=0&&slots[k].no!=2)k--;if(k>=0&&put[k]&&put[k].pair&&c.pair!=put[k].pair)return false;}
+      if(s.no==2){for(let k=0;k<j;k++)if(slots[k].no==2&&put[k]==c)return false;if(n>=3){const o=put.find((x,k)=>k!=j&&slots[k].no==2&&x);if(o&&o.pair==c.pair)return false;}}
+      return true;};
+    const why=(c,j)=>{const s=slots[j];
+      if(c.trap)return `이 문장은 함정입니다. 어느 자리에도 들어가지 않습니다.`+(miss>=2?` <span class="small">(${esc(c.reason)})</span>`:'');
+      if(c.again)return `이 문장은 끝에서 1을 다시 말하는 문장입니다. 레벨 6에서 씁니다.`;
+      if(!s.cell&&c.no==s.no&&s.no==3)return `이 3은 바로 위의 2를 받칩니까?`;
+      if(!s.cell&&c.no==s.no&&s.no==2)return `두 근거는 서로 다른 말이어야 합니다.`;
+      return `이 문장은 ${esc(qOf(s))}에 답합니까?`;};
+    const check=()=>{ if(put.includes(null)){msg='빈 자리가 남아 있습니다.';render();return false;}
+      marks=put.map((c,j)=>fits(c,j)?'ok':'bad');
+      if(!marks.includes('bad')){S.place[pk]=put.map(c=>c.text);save();return true;}
+      miss++;msg=marks.map((m,j)=>m=='bad'?`<b>${slab(j)} 자리</b>를 다시 봅니다. ${why(put[j],j)}`:'').filter(Boolean).join('<br>')+(miss>=2?'<br><span class="small">어려우면 \'힌트 보기\'나 \'정답 보기\'를 누릅니다.</span>':'');
+      render();window.scrollTo(0,0);return false;};
+    render();}
+  /* 고르는 문제 */
+  const optLab=o=>/^[123]$/.test(o)?`<span class="n n${o} sm">${o}</span> ${D.codes[o-1].name}`:esc(o);
+  function quizHTML(items,opts,id){return items.map((it,j)=>`<div style="margin:12px 0"><div>${inl(it.t)}</div><div class="opts" data-q="${id}-${j}">${opts.map(o=>`<button class="opt" data-o="${esc(o)}">${optLab(o)}</button>`).join('')}</div><div class="small" id="w${id}-${j}"></div></div>`).join('');}
+  function bindQuiz(items,opts,id){items.forEach((it,j)=>{const box=$.querySelector(`[data-q="${id}-${j}"]`);let tries=0;box.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const ok=it.ans.includes(b.dataset.o);box.querySelectorAll('.opt').forEach(x=>x.classList.remove('ok','no'));b.classList.add(ok?'ok':'no');tries++;
+      document.getElementById('w'+id+'-'+j).textContent=ok?(it.why||'맞습니다.'):(tries>=2?'책 풀이: '+it.ans.join(' 또는 ')+(it.why?' · '+it.why:''):'다시 생각해 봅니다. 이 말은 어떤 물음에 답합니까?');});});}
+  /* 말하기 */
+  function speakStep(){ const mine=(S.place[pk]||[]);const code=set&&set.people?set.people[(S.place[pk+'p']||0)%set.people.length].code:L.code;let hide=false;
+    const myAns=setId?[]:L.book.ask.map((q,k)=>A('q'+k)).filter(x=>x.trim());
+    const names=code?code.split('-').map((x,k)=>chip(x)+`<span class="cell">${(L.cells?L.cells[k].slice(2):(D.codeCells[code]?D.codeCells[code][k]:D.codes[x-1].name))}</span>`).join(''):'';
+    const render=()=>{shell(`<h2>내 말로 말하기</h2><div class="guide">문장을 한 번 소리 내어 읽고, '가리고 말하기'를 누른 뒤 색 동그라미만 보며 말합니다. 책과 똑같지 않아도 됩니다.</div>
+      ${code?'<div class="strip" style="margin-bottom:8px">'+names+'</div>':''}
+      <div class="box">${hide?'<p class="small">가렸습니다. 색 동그라미만 보고 말합니다.</p>':((mine.length?'<p class="small">내가 놓은 문장</p>'+mine.map(t=>`<p>${esc(t)}</p>`).join(''):'')+(myAns.length?'<p class="small" style="margin-top:10px">삼장법사의 질문에 쓴 내 답</p>'+myAns.map(t=>`<p>✎ ${esc(t)}</p>`).join(''):'')+(!mine.length&&!myAns.length?'<p class="small">책에 쓴 내 문장을 떠올려 말합니다.</p>':''))}${(mine.length||myAns.length)?`<button class="btn ghost" id="hd" style="margin-top:6px">${hide?'다시 보기':'가리고 말하기'}</button>`:''}</div>
+      ${n>=9?timerHTML('ts','tmsg'):''}${recHTML()}
+      ${L.self.length?'<div class="box"><b>스스로 살펴보기</b>'+L.self.map(c=>`<label class="ck"><input type="checkbox"> <span>${numChip(inl(c))}</span></label>`).join('')+'</div>':''}`,'소리 내어 말했습니다',()=>{S.talk[pk]=(S.talk[pk]||0)+1;save();return true;});
+      const hd=document.getElementById('hd');if(hd)hd.onclick=()=>{hide=!hide;render();};timer('ts','tmsg');bindRec();};
+    render();}
+  /* 5D 질문 카드 한 장 */
+  function d5Step(){const qs=D.d5Questions.filter(q=>q.d5==L.d5);const k=(S.qi[L.d5]||0)%qs.length;const q=qs[k];let shown=false;
+    const render=()=>{shell(`<h2>5D 질문 · ${esc(L.d5)}</h2><div class="box"><p class="small">${esc(q.id)}</p><p><b>${esc(q.q)}</b></p><p class="small">3에 넣을 것: ${esc(q.three)}</p></div>${timerHTML('ts2','tmsg2')}${shown?`<div class="box"><b>이렇게 답하면 함정</b><p>"${esc(q.trap.answer)}"</p><p class="small">${esc(q.trap.why)}</p></div>`:'<button class="btn ghost" id="sh">답한 뒤 함정 답 보기</button>'}<button class="btn ghost" id="nq">다른 질문</button>`,'다음');
+      timer('ts2','tmsg2');const sh=document.getElementById('sh');if(sh)sh.onclick=()=>{shown=true;render();};document.getElementById('nq').onclick=()=>{S.qi[L.d5]=k+1;save();d5Step();};};
+    render();}
+  /* 레벨 10 경험카드 */
+  function expStep(){const id='x';const pick=new Set();
+    shell(`<h2>경험카드</h2><p class="small">이름, 학교, 다른 학생의 실명은 적지 않습니다. 센 것이 없으면 비워 두고, 무엇을 셀지 적어 둡니다.</p><div class="box">`+D.expCard.map((f,k)=>`<p style="margin:8px 0 2px"><b>${esc(f)}</b></p><textarea data-f="${k}">${esc(A(id+k))}</textarea>`).join('')+`<p style="margin:8px 0 2px"><b>답할 수 있는 5D</b></p><div>${D5N.map(d=>`<button class="d5" data-d="${d}">${d}</button>`).join('')}</div><button class="btn ghost" id="sv">경험 지도에 넣기</button><p class="small" id="svm"></p></div>`);
+    $.querySelectorAll('[data-f]').forEach(t=>t.oninput=()=>setA(id+t.dataset.f,t.value));
+    $.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{const d=b.dataset.d;pick.has(d)?pick.delete(d):pick.add(d);b.classList.toggle('on');});
+    document.getElementById('sv').onclick=()=>{const v=D.expCard.map((f,k)=>A(id+k));const m=document.getElementById('svm');if(!v[0].trim()){m.textContent='경험 한 줄을 먼저 적습니다.';return;}
+      S.box.push({kind:'경험카드',values:v,d5:[...pick],at:Date.now()});D.expCard.forEach((f,k)=>setA(id+k,''));save();m.textContent='넣었습니다.'+(v[1].trim()?'':' 센 것 칸이 아직 비어 있습니다.');$.querySelectorAll('[data-f]').forEach(t=>t.value='');$.querySelectorAll('[data-d]').forEach(b=>b.classList.remove('on'));pick.clear();};}
+  /* 레벨 11 AI와 겨루기 */
+  function aiStep(){const opts=['걸리는 것 없음'].concat(D.aiTraps.map(t=>t.name));
+    shell(`<h2>균형체크</h2><div class="tw"><table><tr><th>균형체크</th><th>한쪽</th><th>다른 쪽</th></tr>${D.checks.map(c=>`<tr><td><b>${c.name}</b></td>${c.sides.map(s=>`<td><b>${s.name}</b><br>${numChip(esc(s.cells))}<br><span class="small">${s.say}</span></td>`).join('')}</tr>`).join('')}</table></div><p class="small">${esc(D.checkRule)}.</p>
+      <h2>AI와 겨루기</h2><p>질문: <b>${esc(D.aiQuestion)}</b></p><div class="box"><span class="small">AI의 답 예시 (책이 지어낸 예시)</span>${D.aiLines.map(l=>`<p>${esc(l)}</p>`).join('')}</div>
+      <div class="tw"><table><tr><th>따져 볼 것</th><th>어떻게 보이나</th><th>물어볼 말</th></tr>${D.aiTraps.map(t=>`<tr><td>${esc(t.name)}</td><td>${esc(t.looks)}</td><td>${esc(t.ask)}</td></tr>`).join('')}</table></div>
+      <p>문장마다 걸리는 것을 고릅니다.</p>`+quizHTML(D.aiItems,opts,'ai')+`<div class="hint">${esc(D.keyLine)}</div>`);
+    bindQuiz(D.aiItems,opts,'ai');}
+  /* 레벨 12 꼬리질문 */
+  function followStep(){const opts=[...new Set(D.followups.map(f=>f.asks))];const items=D.followups.map(f=>({t:'"'+f.q+'"',ans:[f.asks],why:'받아 내는 법: '+f.how}));
+    shell(`<h2>꼬리질문 다섯 가지</h2><p class="small">어느 칸을 묻는지 고르고, 받아 내는 말을 소리 내어 해 봅니다.</p>`+quizHTML(items,opts,'fu')+`<div class="hint"><b>모르는 것을 물으면</b> 솔직하게 모른다고 말하고, 알아볼 방법을 붙입니다.</div>`);bindQuiz(items,opts,'fu');}
+  /* 마지막 도전 모의 면접 */
+  function mockStep(){const M=L.mock;let t=S.ans[pk+':t']||0;
+    const render=()=>{const m=M[t];const pool=D.d5Questions.filter(q=>q.d5==m.d5);const fq=D.followups[(t*3+(S.ans[pk+':f']||0))%D.followups.length];
+      shell(`<h2>${esc(m.turn)} · ${esc(m.d5)}</h2><p class="small">${t+1} / ${M.length}</p><div class="box"><p><b>${esc(m.q)}</b></p></div>${timerHTML('ts3','tmsg3')}<div class="box"><b>꼬리질문</b> <span class="small">함께하는 사람이 읽어 줍니다.</span><p>"${esc(fq.q)}" <span class="small">· ${esc(fq.asks)}</span></p><button class="opt" id="of">다른 꼬리질문</button></div><div class="box"><label class="ck"><input type="checkbox" id="c3" ${S.ans[pk+':c'+t]?'checked':''}> <span>내 답에 직접 겪고 센 3이 있었습니다.</span></label></div>${recHTML()}`,t<M.length-1?'다음 질문':'다섯 질문을 마쳤습니다',()=>{if(t<M.length-1){t++;S.ans[pk+':t']=t;save();render();window.scrollTo(0,0);return false;}S.ans[pk+':t']=0;save();return true;});
+      timer('ts3','tmsg3');bindRec();document.getElementById('c3').onchange=e=>{S.ans[pk+':c'+t]=e.target.checked;save();};document.getElementById('of').onclick=()=>{S.ans[pk+':f']=(S.ans[pk+':f']||0)+1;save();render();};
+      const pv=document.getElementById('pv');if(pv&&t>0)pv.onclick=()=>{t--;S.ans[pk+':t']=t;save();render();};};
+    render();}
+  draw();}
+
+/* ---------- 카드 ---------- */
+function cardsView(){menu('cards');const by={};D.d5Questions.forEach(q=>(by[q.d5]=by[q.d5]||[]).push(q));
+  $.innerHTML=`<h1>카드</h1><p class="small">카드 덱과 같은 문장입니다.</p>`+D.decks.map(dk=>`<div class="box"><b>${dk.name}</b> <span class="small">레벨 ${dk.levels} · ${dk.count}장</span></div>`).join('')+
+  `<h2>동백꽃 이야기로 한 번 더</h2><p class="small">토크코드 덱의 동백꽃 세트입니다. 레벨 1~5를 작품 속 장면으로 다시 합니다.</p><div class="path">${[1,2,3,4,5].map(n=>`<a class="lv" href="#cam${n}"><span class="num">${n}</span><span><b>동백꽃 · ${codeChips(lvl(n).code)}</b><br><span class="small">${esc(lvl(n).new)}</span></span></a>`).join('')}</div>`+
+  `<h2>5D 질문 덱</h2>`+D.d5.map(d=>`<div class="box"><b>${d.en.replace(/D/,'<span style="color:var(--acc)">D</span>')} · ${d.ko}</b><p class="small">${esc(d.asks)}</p>${by[d.ko].map(q=>`<a href="#q-${q.id}" style="display:block;margin:4px 0;color:var(--ink)">${esc(q.id)} · ${esc(q.q)}</a>`).join('')}</div>`).join('');}
+function qView(id){menu(null);const q=D.d5Questions.find(x=>x.id==id);if(!q){location.hash='cards';return;}let shown=false;
+  const render=()=>{$.innerHTML=`<div class="top"><button class="back" id="bk">‹ 카드</button></div><p class="pill">${esc(q.d5)}</p><h1>${esc(q.q)}</h1><div class="box"><p class="small">3에 넣을 것</p><p>${esc(q.three)}</p></div>${timerHTML('ts','tm')}${recHTML()}${shown?`<div class="box"><b>이렇게 답하면 함정</b><p>"${esc(q.trap.answer)}"</p><p class="small">${esc(q.trap.why)}</p></div>`:'<button class="btn ghost" id="sh">답한 뒤 함정 답 보기</button>'}`;
+    document.getElementById('bk').onclick=()=>location.hash='cards';timer('ts','tm');bindRec();const sh=document.getElementById('sh');if(sh)sh.onclick=()=>{shown=true;render();};};render();}
+
+/* ---------- 경험 지도 ---------- */
+function mapView(){menu('map');const cards=S.box.filter(c=>c.kind=='경험카드');
+  const cnt=D5N.map(d=>cards.filter(c=>(c.d5||[]).includes(d)).length);
+  $.innerHTML=`<h1>5D 경험 지도</h1><p class="small">경험카드마다 답할 수 있는 5D 질문에 표시합니다. 점수가 아닙니다. 비어 있는 질문이 다음에 해 볼 일을 알려 줍니다.</p>`+
+  (cards.length?`<div class="tw"><table class="grid5"><tr><th>경험</th>${D5N.map((d,k)=>`<th class="${cnt[k]?'':'empty'}">${d}</th>`).join('')}</tr>${cards.map((c,j)=>`<tr><td>${esc(c.values[0])}${c.values[1]&&c.values[1].trim()?'':'<br><span class="small">센 것이 비어 있음</span>'}</td>${D5N.map(d=>`<td><button class="d5 ${(c.d5||[]).includes(d)?'on':''}" data-j="${j}" data-d="${d}" aria-label="${d}">${(c.d5||[]).includes(d)?'○':'·'}</button></td>`).join('')}</tr>`).join('')}</table></div>`+
+   (cnt.some(x=>!x)?`<div class="hint">아직 답할 경험이 없는 질문: <b>${D5N.filter((d,k)=>!cnt[k]).join(', ')}</b>. 다음 학기에 이 질문에 답할 활동을 하나 계획해 봅니다.</div>`:'<div class="hint">다섯 질문 모두에 답할 경험이 있습니다. 마지막 도전의 모의 면접에서 써 봅니다.</div>')+
+   cards.map((c,j)=>`<details class="box"><summary>${esc(c.values[0])}</summary>${D.expCard.map((f,k)=>c.values[k]&&c.values[k].trim()?`<p style="margin:6px 0 0"><b>${esc(f)}</b><br>${esc(c.values[k])}</p>`:'').join('')}<p class="small">${new Date(c.at).toLocaleDateString('ko-KR')}</p><button class="opt" data-del="${j}">이 카드 지우기</button></details>`).join('')
+  :'<p>아직 경험카드가 없습니다.</p>')+`<a class="btn ghost" href="#l10">경험카드 쓰러 가기 (레벨 10)</a>`;
+  $.querySelectorAll('[data-j]').forEach(b=>b.onclick=()=>{const c=cards[+b.dataset.j],d=b.dataset.d;c.d5=c.d5||[];const k=c.d5.indexOf(d);k>=0?c.d5.splice(k,1):c.d5.push(d);save();mapView();});
+  $.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{const c=cards[+b.dataset.del];if(!confirmBox(b))return;S.box.splice(S.box.indexOf(c),1);save();mapView();});}
+function confirmBox(b){if(b.dataset.sure)return true;b.dataset.sure='1';b.textContent='한 번 더 누르면 지웁니다';return false;}
+
+/* ---------- 활동 기록 정리 (A안: 나눠 보이고 묻기만 한다) ---------- */
+const EVAL=['성실','우수','뛰어','탁월','리더십','적극적','책임감','훌륭','열정','최선을 다'];
+function guess(s){if(/때문|까닭|그래서인지|해서였|이유는/.test(s))return 2;if(/\d|[일이삼사오육칠팔구십]+\s*(명|번|석|회|건|개|주|일|시간|분|곳|장|권)|퍼센트|%/.test(s))return 3;return 1;}
+function recordView(){menu('record');const R=S.recDraft=S.recDraft||{memo:'',parts:null};
+  const sentences=t=>t.split(/(?<=[.!?。])\s+|\n+/).map(x=>x.trim()).filter(Boolean);
+  const render=()=>{let o=`<h1>활동 기록 정리</h1><div class="guide">한 일을 메모한 그대로 붙여 넣으면, 앱이 문장을 1, 2, 3 칸으로 나눠 보여 줍니다. 나눈 것은 짐작이니 맞는지 확인하고 고칩니다. 앱은 문장을 고쳐 쓰지 않고, 빈 칸에 질문만 합니다.</div>
+    <div class="box"><b>내 메모</b><p class="small">이름, 학교, 다른 학생의 실명, 성적, 학교생활기록부 문장은 넣지 않습니다.</p><textarea id="memo" style="min-height:120px">${esc(R.memo)}</textarea><button class="btn" id="split">1·2·3으로 나눠 보기</button></div>`;
+    if(R.parts){const has=[1,2,3].map(k=>R.parts.some(p=>p.k==k));
+      o+=`<h2>나눠 본 것</h2><p class="small">번호를 눌러 고칩니다. 활동과 상관없는 문장은 '빼기'를 누릅니다.</p><div class="box">`+R.parts.map((p,j)=>`<div class="sent"><span class="tx">${esc(p.t)}</span>${[1,2,3].map(k=>`<button class="opt ${p.k==k?'sel':''}" data-p="${j}" data-k="${k}"><span class="n n${k} sm">${k}</span> ${D.codes[k-1].name}</button>`).join('')}<button class="opt ${p.k==0?'sel':''}" data-p="${j}" data-k="0">빼기</button></div>`).join('')+`</div>`;
+      const qs=[];if(!has[0])qs.push('그래서 이 활동에서 무엇을 알게 되었습니까? 한 문장으로 말하면 무엇입니까?');if(!has[1])qs.push('왜 그렇게 되었다고 생각합니까?');if(!has[2])qs.push('정말입니까? 언제, 어떻게 세었습니까? 몇이었습니까?');
+      const ev=R.parts.filter(p=>p.k&&EVAL.some(w=>p.t.includes(w)));
+      o+=`<h2>빈 칸에 묻는 질문</h2><div class="box">${qs.length?qs.map(q=>`<div class="say"><img src="samjang.png" alt=""><div>"${esc(q)}"</div></div>`).join(''):'<p>1, 2, 3이 모두 있습니다. 3이 정말 내가 센 것인지 한 번 더 봅니다.</p>'}${ev.length?`<div class="hint">평가하는 말이 보입니다: ${ev.map(p=>'"'+esc(p.t)+'"').join(', ')}<br>평가는 선생님의 몫입니다. 한 일과 센 것으로 바꿀 수 있는지 스스로 생각해 봅니다.</div>`:''}<p class="small">답은 내 메모에 직접 더해 적고, 다시 '나눠 보기'를 누릅니다.</p></div>`;
+      const one=R.parts.filter(p=>p.k==1||p.k==2).map(p=>p.t).join(' '),three=R.parts.filter(p=>p.k==3).map(p=>p.t).join(' ');
+      const pre={'한 일':one,'센 것':three};
+      o+=`<h2>선생님께 드리는 활동 기록</h2><div class="box">${D.recordForm.map((f,k)=>`<p style="margin:8px 0 2px"><b>${esc(f)}</b></p><textarea data-r="${k}">${esc((R.form&&R.form[k]!=null)?R.form[k]:(pre[f]||''))}</textarea>`).join('')}<p class="small">이 종이는 내가 한 일을 사실대로 적은 것입니다. 학생부에 무엇을 어떻게 적을지는 선생님이 정합니다.</p><button class="btn" id="keep">기록 저장하고 복사하기</button><p class="small" id="km"></p></div>`;}
+    if(S.recs.length)o+=`<h2>저장한 활동 기록</h2>`+S.recs.map((r,j)=>`<details class="box"><summary>${esc(r.form[0]||'활동 기록')} <span class="small">${new Date(r.at).toLocaleDateString('ko-KR')}</span></summary><pre style="white-space:pre-wrap;font:inherit">${esc(recText(r))}</pre><button class="opt" data-cp="${j}">복사</button> <button class="opt" data-rd="${j}">지우기</button></details>`).join('');
+    $.innerHTML=o;
+    const mm=document.getElementById('memo');mm.oninput=()=>{R.memo=mm.value;save();};
+    document.getElementById('split').onclick=()=>{R.parts=sentences(R.memo).map(t=>({t,k:guess(t)}));R.form=null;save();render();};
+    $.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{R.parts[+b.dataset.p].k=+b.dataset.k;R.form=null;save();render();});
+    $.querySelectorAll('[data-r]').forEach(t=>t.oninput=()=>{R.form=R.form||D.recordForm.map((f,k)=>{const e=$.querySelector(`[data-r="${k}"]`);return e?e.value:'';});R.form[+t.dataset.r]=t.value;save();});
+    const kp=document.getElementById('keep');if(kp)kp.onclick=()=>{const form=D.recordForm.map((f,k)=>$.querySelector(`[data-r="${k}"]`).value);const r={form,at:Date.now()};S.recs.push(r);save();copy(recText(r),document.getElementById('km'));};
+    $.querySelectorAll('[data-cp]').forEach(b=>b.onclick=()=>copy(recText(S.recs[+b.dataset.cp]),b));
+    $.querySelectorAll('[data-rd]').forEach(b=>b.onclick=()=>{if(!confirmBox(b))return;S.recs.splice(+b.dataset.rd,1);save();render();});};
+  render();}
+function recText(r){return '[선생님께 드리는 활동 기록]\n'+D.recordForm.map((f,k)=>`${f}: ${r.form[k]||''}`).join('\n')+'\n이 종이는 내가 한 일을 사실대로 적은 것입니다. 학생부에 무엇을 어떻게 적을지는 선생님이 정합니다.';}
+function copy(t,el){const ok=()=>{el.textContent='복사했습니다.';};try{navigator.clipboard.writeText(t).then(ok,()=>{el.textContent='복사하지 못했습니다. 글을 길게 눌러 복사합니다.';});}catch(e){el.textContent='복사하지 못했습니다.';}}
+
+/* ---------- 안내 (삼지토크란, 선생님과 보호자) ---------- */
+function aboutView(){menu('about');const a=D.about;const done=Object.keys(S.done).length;
+  $.innerHTML=`<h1>안내</h1><h2>학교생활기록부는 누가 쓰는가</h2>${md(a.who)}<h2>AI가 다 써 주는 시대에</h2>${md(a.ai)}<h2>어디에서 왔을까</h2>${md(a.origin)}<h2>삼지작법은 무엇인가</h2>${md(a.what)}<h2>어디에 쓸까</h2>${md(a.use)}
+  <h2>선생님과 보호자께</h2><div class="box"><p>마친 레벨 ${done}개 · 소리 내어 말한 횟수 ${Object.values(S.talk||{}).reduce((x,y)=>x+y,0)}번 · 경험카드 ${S.box.length}장 · 활동 기록 ${S.recs.length}개</p><p class="small">이 시범판의 기록은 이 기기의 브라우저에만 남고, 브라우저가 지울 수 있습니다. 서버 보관과 AI 꼬리질문은 아직 없습니다. 녹음은 저장하지 않습니다.</p></div>
+  <div class="box"><b>기록 내려받기</b><p class="small">경험카드와 활동 기록을 글로 옮깁니다.</p><textarea id="ex" readonly style="min-height:120px"></textarea><button class="btn ghost" id="cp">복사하기</button><p class="small" id="cpm"></p></div>
+  <div class="box"><b>기록 지우기</b><label class="ck"><input type="checkbox" id="dl1"> <span>이 기기의 기록을 모두 지웁니다.</span></label><button class="btn ghost" id="dl">지우기</button></div>
+  <p class="small">${esc(D.meta.bookTitle)} · ${esc(D.meta.foot)} · ${esc(D.meta.author)} 지음 · 자료 ${esc(D.meta.asof)}</p>`;
+  const txt=S.box.map(c=>`[경험카드] ${new Date(c.at).toLocaleDateString('ko-KR')}\n`+D.expCard.map((f,j)=>`${f}: ${c.values[j]||''}`).join('\n')+`\n답할 수 있는 5D: ${(c.d5||[]).join(', ')}`).concat(S.recs.map(recText)).join('\n\n')||'아직 기록이 없습니다.';
+  document.getElementById('ex').value=txt;document.getElementById('cp').onclick=()=>copy(txt,document.getElementById('cpm'));
+  document.getElementById('dl').onclick=()=>{if(!document.getElementById('dl1').checked)return;try{localStorage.removeItem(KEY);}catch(e){}S=blank();location.hash='';route();};}
+function firstView(){menu(null);$.innerHTML=`<div class="top"><button class="back" id="bk">‹ 홈</button></div><h1>먼저 말해 봅니다</h1>${md(D.first.split('| 칸')[0])}${timerHTML('ts','tm')}${recHTML()}<div class="box"><p><b>내가 한 말 (한두 줄)</b></p><textarea id="ft">${S.first?esc(S.first.text):''}</textarea></div><button class="btn" id="sv">남겨 두기</button>`;
+  timer('ts','tm');bindRec();document.getElementById('bk').onclick=()=>location.hash='path';document.getElementById('sv').onclick=()=>{S.first={text:document.getElementById('ft').value,at:Date.now()};S.intro=true;save();location.hash='l1';};}
+
+function route(){const h=decodeURIComponent(location.hash.replace('#',''));let m;
+  if((m=h.match(/^l(\d+)(?:-(book|deck))?$/))&&lvl(m[1]))return runLevel(+m[1],m[2]);
+  if((m=h.match(/^cam([1-5])$/)))return runLevel(+m[1],null,'camellia');
+  if((m=h.match(/^q-(.+)$/)))return qView(m[1]);
+  if(h=='plan')return runLevel('F'); if(h=='first')return firstView(); if(h=='cards')return cardsView(); if(h=='map')return mapView(); if(h=='record')return recordView(); if(h=='about')return aboutView();
+  home();}
+window.addEventListener('hashchange',()=>{route();window.scrollTo(0,0);});route();
+})();
+</script>
+</body>
+</html>
